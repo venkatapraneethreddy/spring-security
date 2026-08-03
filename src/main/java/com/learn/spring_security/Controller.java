@@ -19,8 +19,8 @@ public class Controller {
         return "hello";
     }
 
-    @PostMapping("/debit")
-    public String debit(){
+    @PostMapping("/money")
+    public String money(){
         return "money debited";
     }
 
