@@ -1,4 +1,4 @@
-package com.learn.spring_security;
+package com.learn.spring_security.controller;
 
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.web.csrf.CsrfToken;

@@ -1,10 +1,14 @@
-package com.learn.spring_security;
+package com.learn.spring_security.controller;
 
+import com.learn.spring_security.dto.AuthRequest;
+import com.learn.spring_security.enums.Role;
+import com.learn.spring_security.jwtAuthentication.JwtService;
+import com.learn.spring_security.repository.UserRepository;
+import com.learn.spring_security.entity.UserEntity;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,11 +29,13 @@ public class UserController {
     private JwtService jwtService;
 
     @PostMapping("/save")
-    public void saveByUsernameAndPassword(@RequestParam String username,  @RequestParam String password) {
+    public void saveByUsernameAndPassword(@RequestParam String username,  @RequestParam String password, @RequestParam Role role) {
 
-        Users user = new Users();
+        UserEntity user = new UserEntity();
         user.setUsername(username);
         user.setPassword(passwordEncoder.encode(password));
+        user.setRole(role);
+
         userRepository.save(user);
 
     }
@@ -42,7 +48,8 @@ public class UserController {
         );
 
         if (authenticate.isAuthenticated()) {
-            return jwtService.generateToken(authRequest.getUsername());
+            String role=authenticate.getAuthorities().iterator().next().getAuthority().replace("ROLE_","");
+            return jwtService.generateToken(authRequest.getUsername(), role);
         }
         return null;
 

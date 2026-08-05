@@ -1,4 +1,4 @@
-package com.learn.spring_security;
+package com.learn.spring_security.jwtAuthentication;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -6,7 +6,6 @@ import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.security.Keys;
 import org.springframework.stereotype.Service;
 
-import javax.crypto.spec.SecretKeySpec;
 import java.security.Key;
 import java.util.Date;
 import java.util.HashMap;
@@ -16,12 +15,16 @@ public class JwtService {
 
     public static final String JWT_SECRET = "mysecretkeymysecretkeymysecretkey12";
 
-    public String generateToken(String username) {
+    public String generateToken(String username, String role) {
+
+        HashMap<String, Object> claims = new HashMap<>();
+        claims.put("Role", role);
+
         return Jwts.builder()
                 .setSubject(username)
                 .setIssuedAt(new Date())
                 .setExpiration(new Date(System.currentTimeMillis() + 3600 * 1000))
-                .addClaims(new HashMap<>())
+                .addClaims(claims)
                 .signWith(getSecretKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
