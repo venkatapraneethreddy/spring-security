@@ -1,5 +1,6 @@
-package com.learn.spring_security;
+package com.learn.spring_security.jwtAuthentication;
 
+import com.learn.spring_security.enums.Role;
 import io.jsonwebtoken.Claims;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -7,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.stereotype.Component;
@@ -14,6 +16,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.Collections;
+import java.util.List;
 
 @Component
 public class JwtFilter extends OncePerRequestFilter {
@@ -32,8 +35,18 @@ public class JwtFilter extends OncePerRequestFilter {
 
         if(token!=null && SecurityContextHolder.getContext().getAuthentication()==null){
             Claims claims=jwtService.verifySignatureandExtractAllClaims(token);
+
+            Role role = Role.valueOf("ROLE_"+claims.get("Role", String.class));
+
+            List<SimpleGrantedAuthority> simpleGrantedAuthorities= new java.util.ArrayList<>(List.of(new SimpleGrantedAuthority(role.name())));
+
+            role.getPermissions().forEach(permission->{
+                simpleGrantedAuthorities.add(new SimpleGrantedAuthority(permission.name()));
+            });
+
+
             if(!jwtService.isTokenExpired(token)){
-                UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken=new UsernamePasswordAuthenticationToken(claims.getSubject(),null, Collections.emptyList());
+                UsernamePasswordAuthenticationToken usernamePasswordAuthenticationToken=new UsernamePasswordAuthenticationToken(claims.getSubject(),null, simpleGrantedAuthorities);
 
                 usernamePasswordAuthenticationToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
 

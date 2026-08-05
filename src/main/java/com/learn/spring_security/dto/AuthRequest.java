@@ -1,28 +1,16 @@
-package com.learn.spring_security;
+package com.learn.spring_security.dto;
 
-import jakarta.persistence.*;
+public class AuthRequest {
 
-@Entity
-@Table(name ="users")
-public class Users {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-    @Column(name = "username")
     private String username;
-
-    @Column(name = "password")
     private String password;
 
-    public Users() {
-
-    }
-
-    public Users(String username, String password) {
+    public AuthRequest(String username, String password) {
         this.username = username;
         this.password = password;
+    }
+
+    public AuthRequest() {
     }
 
     public String getUsername() {
