@@ -7,7 +7,7 @@ spring:
         registration:
           google:
             client-id: 149208139587-rns527gpk7g7hiv40gfaevnj39li3lb1.apps.googleusercontent.com
-            client-secret: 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
+            client-secret: CLIENT_SECRET
             authorization-grant-type: authorization_code
             scope:
               - profile
